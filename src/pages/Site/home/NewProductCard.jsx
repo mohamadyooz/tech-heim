@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 // import axios from 'axios'; // axios دیگر در اینجا نیازی نیست، در FavoriteButton استفاده می‌شود
 import FavoriteButton from '../../../components/FavoriteButton';
 
-function NewProductCard({ product }) {
+function NewProductCard( {product }) {
   // State برای مدیریت وضعیت hover (باید اینجا بماند چون hover روی خود کارت است)
   const [isHovering, setIsHovering] = useState(false);
   // State ها و هندلرهای مربوط به مورد علاقه بودن و API به FavoriteButton منتقل شده‌اند
@@ -79,7 +79,7 @@ function NewProductCard({ product }) {
           {/* فرض بر این است که ویژگی score نیز در داده محصول وجود دارد */}
           {product.score && (
              <p className="card-text " style={{ color: '#063A88', float: 'right',display:'flex'}}>
-              <img src="src\assets\img\home\icon\Star.svg" alt="" style={{marginBottom:'14px'}}/><p style={{marginLeft:'5px',float:'right'}}>{product.score} </p>
+              <img src="src\assets\img\home\icon\Star.svg" alt="" style={{marginBottom:'14px'}}/><span style={{marginLeft:'5px',float:'right'}}>{product.score} </span>
             </p>
           )}
         </div>

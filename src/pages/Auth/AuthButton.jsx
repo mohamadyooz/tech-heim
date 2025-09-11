@@ -23,7 +23,7 @@ function AuthButton() {
     }
   };
 
-  const decodeToken = (token) => {
+  const decodeToken = () => {
     return { username: 'testuser' };
   };
 

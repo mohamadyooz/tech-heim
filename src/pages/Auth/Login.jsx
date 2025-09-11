@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 const Login = () => {
-  const { login } = useAuth();
+  const { login  } = useAuth();
   const navigate = useNavigate()
 
   const [activeTab, setActiveTab] = useState('login');
@@ -12,11 +12,9 @@ const Login = () => {
   };
   const handleLogin = () => {
     login({ name: 'admin', role: 'admin' })
-    navigate("/Admin/AddCategory")
+    navigate("/AdminLayout")
   }
-  const handleFormSwitch = (isLogin) => {
-    setShowLogin(isLogin);
-  };
+ 
 
   return (
     <div className='text-center mx-auto p-5' style={{

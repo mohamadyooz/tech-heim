@@ -3,9 +3,9 @@ import "/src/assets/css/SwitchSlider.css"
 const SwitchSlider = () => {
   return (
     <div>
-      <label class="switch">
+      <label className="switch">
     <input type="checkbox"/>
-    <span class="slider round"></span>
+    <span className="slider round"></span>
   </label>
   </div>
   )

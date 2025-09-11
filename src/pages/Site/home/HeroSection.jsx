@@ -11,8 +11,8 @@ function HeroSection() {
           Tech Heim
         </h1>
         <p style={{ color: '#042352', fontSize: '2rem', fontWeight: '500' }}>
-          "Join the
-          <span style={{ color: '#F45E0C' }}> digital revolution </span>"
+          Join the
+          <span style={{ color: '#F45E0C' }}> digital revolution </span>
         </p>
         <br></br>
         <button
@@ -48,8 +48,8 @@ function HeroSection() {
           Tech Heim
         </h1>
         <p style={{ color: '#042352', fontSize: '0.71rem', fontWeight: '600' }}>
-          "Join the
-          <span style={{ color: '#F45E0C' }}> digital revolution"</span>
+          Join the
+          <span style={{ color: '#F45E0C' }}> digital revolution</span>
         </p>
         <br></br>
         <button

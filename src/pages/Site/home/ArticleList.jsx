@@ -2,7 +2,7 @@
 // این کد بر اساس مفاهیم React 19 (با کامپایلر فعال) برای Client Components نوشته شده است.
 // در React 19 با کامپایلر فعال، نیاز کمتری به useMemo و useCallback است.
 // useMemo در محاسبه visibleArticles حذف شده است.
-import React, { useState, useEffect, useRef } from 'react'; // <--- useMemo حذف شد
+import React, { useState, useEffect } from 'react'; // <--- useMemo حذف شد
 import axios from 'axios';
 import ArticleCard from './ArticleCard';
 import '/src/assets/css/ArticleStyles.css';

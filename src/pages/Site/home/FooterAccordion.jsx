@@ -1,7 +1,7 @@
 import React from 'react'
-import CallAdmin from './CallAdmin';
+import CallAdmin from '../../../components/CallAdmin';
 
-const Mm = () => {
+const FooterAccordion = () => {
   return (
     <div className='container-fluid mobile-only'>
       <div style={{
@@ -176,4 +176,4 @@ const Mm = () => {
   );
 };
 
-export default Mm;
+export default FooterAccordion;

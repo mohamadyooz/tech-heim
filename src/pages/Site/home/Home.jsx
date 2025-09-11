@@ -16,6 +16,7 @@ function Home() {
   const [bestProduct, setBestProduct] = useState([]);
   const [loadingBestProduct, setLoadingBestProduct] = useState(true);
   const [errorBestProduct, setErrorBestProduct] = useState(null);
+  
 
   useEffect(() => {
     const fetchNewProducts = async () => {
@@ -77,8 +78,9 @@ function Home() {
   return (
     <div className="container ">
       <HeroSection />
-      <section className="row (2) mb-5">
-        <div className='col-12'>
+
+      <section className="row (2) mb-4 ">
+        <div className='col-12 me-lg-5'>
           {isMobile ? (
             <CategoryCarousel categories={categories} />
           ) : (
@@ -90,11 +92,13 @@ function Home() {
           )}
         </div>
       </section>
+      
       <section className="row (3) mb-4">
         <article className="col-12 ">
           <ProductCarousel />
         </article>
       </section>
+
       <section className="row (4) mb-4">
         <div className='head-row'>
           <h3 className="float-end" style={{ width: '250px' }}>
@@ -106,20 +110,21 @@ function Home() {
         </div>
         <div className="row mx-auto "> {/* اضافه کردن یک div با کلاس row برای مدیریت ردیف‌ها */}
           {loadingNewProducts && <div>در حال بارگذاری محصولات جدید...</div>}
-          {errorNewProducts && (<><ErrorMessage /><p>"خطا در دریافت محصولات جدید رخ داده است." </p></>)}
+          {errorNewProducts && (<><ErrorMessage /><p>خطا در دریافت محصولات جدید رخ داده است.</p></>)}
           {!loadingNewProducts && !errorNewProducts && newProducts.slice(0, 4).map((product) => (
             <NewProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
+
       <section className='row '>
-        <article className='col-12 col-lg-7 desktop-only' style={{ margin: '0px', padding: '0px' }}><img src="src\assets\img\home\row-5-1.svg" alt="" />
+        <article className='col-12 col-lg-7 desktop-only' style={{ margin: '0px', padding: '0px', marginLeft:'14px' }}><img src="src\assets\img\home\row-5-1.svg" alt="" style={{height:'427px'}}/>
           <button className='button-image'>Register Now</button>
         </article>
         <article className='col-12 col-lg-7 mobile-only' style={{ margin: '0px', padding: '0px' }}><img src="src\assets\img\home\row-5-1.svg" alt="" />
           <button className='button-image'style={{bottom:'60px',width:'120px'}}>Shop Now</button>
         </article>
-        <article className='col-12 col-lg-4 ms-lg-5 desktop-only' style={{ margin:'0px', padding:'0px'}}><img src="src\assets\img\home\row-5-2.svg" alt=""/>
+        <article className='col-12 col-lg-4 ms-lg-5 desktop-only' style={{ margin:'0px', padding:'0px'}}><img src="src\assets\img\home\row-5-2.svg" alt="" style={{height:'427px'}}/>
           <button className='button-image' style={{ right: '220px', bottom: '80px' }}>Buy Now</button>
         </article>
         <article className='col-12 col-lg-4 mobile-only'style={{marginTop:'-20px',padding:'0px',}}><img src="src\assets\img\home\row-5-2-mobile.svg"
@@ -127,6 +132,7 @@ function Home() {
           <button className='button-image' style={{ right: '220px', bottom: '60px',width:'120px',fontSize:'1.1rem' }}>Buy Now</button>
         </article>
       </section>
+
       <section className='row'>
         <div className='head-row'>
           <h3 className="float-end" style={{ width: '250px' }}>
@@ -138,12 +144,13 @@ function Home() {
         </div>
         <div className="row mx-auto" style={{ width: '100%' }}> {/* اضافه کردن یک div با کلاس row برای مدیریت ردیف‌ها */}
           {loadingBestProduct && <div>در حال بارگذاری محصولات جدید...</div>}
-          {errorBestProduct && (<><ErrorMessage /><p>"خطا در دریافت محصولات جدید رخ داده است." </p></>)}
+          {errorBestProduct && (<><ErrorMessage /><p>خطا در دریافت محصولات جدید رخ داده است. </p></>)}
           {!loadingBestProduct && !errorBestProduct && bestProduct.slice(0, 4).map((product) => (
             <NewProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
+
       <section className="row mt-3">
         <div className='head-row'>
           <h3 className="float-end" style={{ width: '250px' }}>
@@ -155,7 +162,7 @@ function Home() {
         </div>
         <div className='row mb-4'>
           {/* برای اپل */}
-          <article className='berand-img col-lg-1'>
+          <article className='berand-img col-lg-1 col-2'>
             {/* هر تصویر را در یک تگ <a> قرار دهید */}
             <a href="/brands/apple"> {/* مسیر صفحه مقصد را اینجا مشخص کنید */}
               <img src="src\assets\img\home\Vector-apple.svg" alt="برند اپل" />
@@ -163,35 +170,35 @@ function Home() {
           </article>
 
           {/* برای سونی */}
-          <article className='berand-img col-lg-2'>
+          <article className='berand-img col-lg-2 col-3'>
             <a href="/brands/sony">
               <img src="src\assets\img\home\Vector-sony.svg" alt="برند سونی" />
             </a>
           </article>
 
           {/* برای سامسونگ */}
-          <article className='berand-img col-lg-3'>
+          <article className='berand-img col-lg-3 col-4'>
             <a href="/brands/samsung">
               <img src="src\assets\img\home\Vector-samsung.svg" alt="برند سامسونگ" />
             </a>
           </article>
 
           {/* برای کانن */}
-          <article className='berand-img col-lg-2'>
+          <article className='berand-img col-lg-2 col-3'>
             <a href="/brands/canon">
               <img src="src\assets\img\home\vactor-canon.svg" alt="برند کانن" />
             </a>
           </article>
 
           {/* برای هواوی */}
-          <article className='berand-img col-lg-2'>
+          <article className='berand-img col-lg-2 desk-size'>
             <a href="/brands/huawei">
-              <img src="src\assets\img\home\vactor-huawei.svg" alt="برند هواوی" />
+              <img src="src\assets\img\home\vactor-huawei.svg"  alt="برند هواوی" />
             </a>
           </article>
 
           {/* برای لنوو */}
-          <article className='berand-img col-lg-2'>
+          <article className='berand-img col-lg-2 desk-size'>
             <a href="/brands/lenovo">
               <img src="src\assets\img\home\vactor-lenovo.svg" alt="برند لنوو" />
             </a>
@@ -229,6 +236,7 @@ function Home() {
           </a>
         </article>
       </section>
+
       <section className='row mt-5'>
         <div className='head-row'>
           <h3 className="float-end" style={{ width: '250px' }}>
@@ -246,7 +254,7 @@ function Home() {
         {/* کامپوننت ArticleList که خودش داده ها را دریافت و نمایش می دهد */}
         <ArticleList /> {/* <--- کامپوننت ArticleList در اینجا رندر می شود */}
       </section>
-      <section className='row mt-5 pt-4'>
+      <section className='row mt-4 pt-3'>
         <article className='col-12 col-md-6 col-lg-3 last-home-article'><img src="src\assets\img\home\tech.svg" alt="" /></article>
         <article className='col-12 col-md-6 col-lg-3 last-home-article'><img src="src\assets\img\home\gurantee.svg" alt="" /></article>
         <article className='col-12 col-md-6 col-lg-3 last-home-article pt-lg-1'><img src="src\assets\img\home\shiping.svg" alt="" /></article>

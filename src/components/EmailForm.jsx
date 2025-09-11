@@ -23,9 +23,6 @@ const EmailForm = () => {
         console.log('Error:',err)
         alert('error in data recording')
       }
-      finally{
-    
-      }
     }
   return (
    
