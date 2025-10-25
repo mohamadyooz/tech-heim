@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 // import axios from 'axios'; // axios دیگر در اینجا نیازی نیست، در FavoriteButton استفاده می‌شود
 import FavoriteButton from '../../../components/FavoriteButton';
 
@@ -91,3 +92,15 @@ function NewProductCard( {product }) {
 }
 
 export default NewProductCard;
+
+NewProductCard.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    name: PropTypes.string,
+    title: PropTypes.string,
+    image: PropTypes.string,
+    price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    discount: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    score: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  }).isRequired,
+};

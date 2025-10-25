@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import axios from 'axios';
 
 function FavoriteButton({ product, isParentHovering }) {
@@ -27,16 +28,13 @@ function FavoriteButton({ product, isParentHovering }) {
     const method = isFavorite ? 'delete' : 'post'; // اگر مورد علاقه است، حذف کن، در غیر این صورت اضافه کن
 
     try {
-      const response = await axios({
+      await axios({
         method: method,
         url: endpoint,
         data: { productId: product.id }, // ارسال ID محصول در بدنه درخواست
       });
 
       // فرض کنید API در صورت موفقیت، وضعیت جدید مورد علاقه بودن را برمی‌گرداند
-      // یا فقط کد موفقیت (مثلاً 200 یا 201) را برمی‌گرداند.
-      // در اینجا ما فقط فرض می‌کنیم که درخواست موفقیت آمیز بوده است.
-
       setIsFavorite(!isFavorite); // تغییر وضعیت مورد علاقه بودن در UI
       console.log(`Favorite status updated for product ${product.id}`);
     } catch (error) {
@@ -123,3 +121,11 @@ function FavoriteButton({ product, isParentHovering }) {
 }
 
 export default FavoriteButton;
+
+FavoriteButton.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    isFavorite: PropTypes.bool,
+  }).isRequired,
+  isParentHovering: PropTypes.bool,
+};

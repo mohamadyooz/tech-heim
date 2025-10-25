@@ -1,233 +1,169 @@
-/* eslint-disable react/prop-types */
-import React, { useState, useEffect, useRef } from 'react';
-import "/src/assets/css/ProductCarousel.css"; // فایل CSS مربوط به کروسل
-import axios from 'axios'; // برای فراخوانی API
-import ErrorMessage from '../pages/Site/home/ErrorMessage'; // کامپوننت نمایش خطا
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import "/src/assets/css/ProductCarousel.css";
+import axios from "axios";
+import PropTypes from 'prop-types';
+import ErrorMessage from "../pages/Site/home/ErrorMessage";
 
 const ProductCarousel = () => {
-    // State ها برای مدیریت داده های محصولات و وضعیت بارگذاری
-    const [products, setProducts] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [currentIndex ] = useState(0); // برای ناوبری کروسل، اگرچه در drag مستقیم استفاده نمی شود
-    const visibleCards = 9; // تعداد کارت های قابل مشاهده در کروسل
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const carouselRef = useRef(null);
 
-    // State های جدید برای مدیریت قابلیت کشیدن (Drag)
-    const [isDragging, setIsDragging] = useState(false);
-    const [startX, setStartX] = useState(0);
-    const [scrollLeft, setScrollLeft] = useState(0);
-    const carouselRef = useRef(null); // رفرنس به عنصر DOM کانتینر کارت ها
-
-    // useEffect برای دریافت داده ها از API
-    useEffect(() => {
-        const fetchData = async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                const result = await axios('http://localhost:3001/products'); // فراخوانی API محصولات
-                setProducts(result.data);
-            } catch (error) {
-                setError(error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchData();
-    }, []); // آرایه وابستگی خالی، به این معنی که این effect فقط یک بار در زمان mount اجرا می شود
-
-    // تابعی برای تعیین محصولات قابل مشاهده (برای منطق چرخشی)
-    const getVisibleProducts = () => {
-        if (!products) return [];
-        const startIndex = currentIndex;
-        const visibleProductIndices = [];
-        for (let i = 0; i < visibleCards; i++) {
-            visibleProductIndices.push((startIndex + i) % products.length);
-        }
-        return visibleProductIndices.map(index => products[index]);
+  // 📡 دریافت داده‌ها از API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const { data } = await axios("http://localhost:3001/products");
+        setProducts(data);
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
     };
+    fetchData();
+  }, []);
 
-    const visibleProducts = getVisibleProducts();
+  // 📱 بررسی اندازه‌ی صفحه
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-    // --- Event Handler های Mouse برای Drag ---
-    const handleMouseDown = (e) => {
-        setIsDragging(true);
-        setStartX(e.pageX); // ذخیره موقعیت اولیه ماوس
-        setScrollLeft(carouselRef.current.scrollLeft); // ذخیره موقعیت اسکرول فعلی کانتینر
-        // اضافه کردن کلاس برای غیرفعال کردن انتخاب متن در حین کشیدن
-        if (carouselRef.current) {
-            carouselRef.current.style.cursor = 'grabbing';
-            carouselRef.current.style.userSelect = 'none';
-        }
-    };
+  // 🎯 منطق Drag و Swipe مشترک (Mouse + Touch)
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollLeft = useRef(0);
 
-    const handleMouseMove = (e) => {
-        if (!isDragging) return; // اگر در حال کشیدن نیستیم، کاری نکن
-        e.preventDefault(); // جلوگیری از انتخاب متن یا عملکردهای پیش فرض مرورگر
-        const x = e.pageX; // موقعیت فعلی ماوس
-        const walk = (x - startX) * 1.5; // محاسبه میزان جابجایی (ضربدر 1.5 برای سرعت بیشتر)
-        if (carouselRef.current) {
-            carouselRef.current.scrollLeft = scrollLeft - walk; // اعمال اسکرول
-        }
-    };
+  const startDrag = (x) => {
+    isDragging.current = true;
+    startX.current = x;
+    scrollLeft.current = carouselRef.current.scrollLeft;
+    carouselRef.current.style.cursor = "grabbing";
+    carouselRef.current.style.userSelect = "none";
+  };
 
-    const handleMouseUp = () => {
-        setIsDragging(false); // پایان کشیدن
-        // بازگرداندن استایل های اولیه
-        if (carouselRef.current) {
-            carouselRef.current.style.cursor = 'grab';
-            carouselRef.current.style.userSelect = 'auto';
-        }
-    };
+  const drag = (x) => {
+    if (!isDragging.current) return;
+    const walk = (x - startX.current) * 1.5; // مقدار حرکت
+    carouselRef.current.scrollLeft = scrollLeft.current - walk;
+  };
 
-    const handleMouseLeave = () => {
-        setIsDragging(false); // اگر ماوس از کانتینر خارج شد، کشیدن را متوقف کن
-        // بازگرداندن استایل های اولیه
-        if (carouselRef.current) {
-            carouselRef.current.style.cursor = 'grab';
-            carouselRef.current.style.userSelect = 'auto';
-        }
-    };
-    // --- پایان Event Handler های Mouse برای Drag ---
+  const stopDrag = () => {
+    isDragging.current = false;
+    carouselRef.current.style.cursor = "grab";
+    carouselRef.current.style.userSelect = "auto";
+  };
 
+  // 📦 لیست محصولات قابل نمایش
+  const visibleProducts = useMemo(() => products.slice(0, 9), [products]);
 
-    // رندرینگ شرطی بر اساس وضعیت بارگذاری و خطا
-    if (loading) {
-        return <p>در حال بارگذاری محصولات...</p>;
-    }
+  // 🔄 رندرهای شرطی
+  if (loading) return <p>در حال بارگذاری محصولات...</p>;
+  if (error) return <div><ErrorMessage /><p>خطا در بارگذاری: {error.message}</p></div>;
+  if (!products.length) return <p>محصولی یافت نشد.</p>;
 
-    if (error) {
-        return <div><ErrorMessage /><p>خطا در بارگذاری محصولات: {error.message}</p></div>;
-    }
+  return (
+    <div className="product-carousel-container">
+      <div className="carousel-title">
+        <p>Products On Sale</p>
+        <p className="pragraph-carousel-title">Shop Now !</p>
+        <button className="shop-now-button" disabled={loading}>
+          View all &gt;
+        </button>
+      </div>
 
-    if (!products || products.length === 0) {
-        return <p>محصولی یافت نشد.</p>;
-    }
-
-    return (
-        <div className="product-carousel-container">
-            <div className="carousel-title">
-                <p>Products On Sale</p>
-                <p className='pragraph-carousel-title'>Shop Now !</p>
-                <button className="shop-now-button" disabled={loading}>view all &gt;</button>
-            </div>
-            <div
-                className="carousel-cards-container"
-                ref={carouselRef} // اتصال رفرنس به کانتینر کارت ها
-                // اضافه کردن Event Listener ها برای قابلیت Drag
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUp}
-                onMouseLeave={handleMouseLeave}
-            >
-                {/* map کردن روی محصولات قابل مشاهده و رندر ProductCard برای هر کدام */}
-                {visibleProducts.map((product, index) => (
-                    <ProductCard
-                        key={product.id ? product.id : `product-${index}`} // استفاده از id محصول به عنوان key
-                        product={product}
-                        isActive={index === 1} // این prop فعلاً در ProductCard استفاده نشده است
-                    />
-                ))}
-            </div>
-        </div>
-    );
+      <div
+        className="carousel-cards-container"
+        ref={carouselRef}
+        // 🎯 رویدادهای ماوس
+        onMouseDown={(e) => startDrag(e.pageX)}
+        onMouseMove={(e) => drag(e.pageX)}
+        onMouseUp={stopDrag}
+        onMouseLeave={stopDrag}
+        // 📱 رویدادهای لمسی
+        onTouchStart={(e) => startDrag(e.touches[0].pageX)}
+        onTouchMove={(e) => drag(e.touches[0].pageX)}
+        onTouchEnd={stopDrag}
+      >
+        {visibleProducts.map((product, index) => (
+          <ProductCard
+            key={product.id || `product-${index}`}
+            product={product}
+            isMobile={isMobile}
+          />
+        ))}
+      </div>
+    </div>
+  );
 };
 
-// ProductCard.js (این بخش در همان فایل ProductCarousel.js قرار دارد)
-// نیازی به import های جداگانه در اینجا نیست اگر در یک فایل باشند
-const ProductCard = ({ product }) => {
-    // State برای تشخیص موبایل بودن صفحه (تغییرات جدید)
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+// ====================
+// 🧩 کامپوننت کارت محصول
+// ====================
+const ProductCard = ({ product = {}, isMobile = false }) => {
+  const [isHovering, setIsHovering] = useState(false);
 
-    // useEffect برای به‌روزرسانی isMobile هنگام تغییر اندازه پنجره (تغییرات جدید)
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-        window.addEventListener('resize', handleResize);
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        };
-    }, []); // یک بار در mount و unmount اجرا می شود
+  // 🔠 کوتاه کردن خودکار نام محصول
+  const maxChars = isMobile ? 10 : 30;
+  const truncatedName = useMemo(() => {
+    if (!product.name) return "";
+    return product.name.length > maxChars
+      ? product.name.substring(0, maxChars) + "..."
+      : product.name;
+  }, [product.name, maxChars]);
 
-    // State برای نگهداری تعداد تقریبی کاراکترهای مجاز (تغییرات جدید)
-    const [estimatedCharsPerTwoLines, setEstimatedCharsPerTwoLines] = useState(
-        isMobile ? 10 : 30 // مقدار اولیه: اگر موبایل است 10، در غیر این صورت 30
-    );
+  return (
+    <div
+      className={`product-card ${isMobile ? "mobile-only" : "desktop-only"} ${
+        isHovering ? "active" : ""
+      }`}
+      style={{ width: isMobile ? "100px" : "200px" }}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      {product.discount && (
+        <span className="discount-badge">{product.discount}</span>
+      )}
 
-    // useEffect برای به‌روزرسانی estimatedCharsPerTwoLines هنگام تغییر isMobile (تغییرات جدید)
-    useEffect(() => {
-        setEstimatedCharsPerTwoLines(isMobile ? 10 : 30);
-    }, [isMobile]); // این effect فقط زمانی اجرا می شود که isMobile تغییر کند
+      <img
+        src={product.image}
+        alt={product.name}
+        className="product-image"
+        style={{ width: "100%", zIndex: "1" }}
+      />
 
-    // State برای نگهداری نام محصول پس از برش (تغییرات)
-    const [truncatedName, setTruncatedName] = useState(product.name);
-    const nameRef = useRef(null); // رفرنس به h3 برای برش متن (اگر از رویکرد اندازه گیری استفاده شود)
+      <h3 className="product-name">{truncatedName}</h3>
 
-    // useEffect برای برش متن (تغییرات)
-    useEffect(() => {
-        const truncateText = () => {
-            if (!product.name) return;
-
-            // منطق برش بر اساس مقدار estimatedCharsPerTwoLines که پویا است
-            if (product.name.length > estimatedCharsPerTwoLines) {
-                const shortened = product.name.substring(0, estimatedCharsPerTwoLines) + '...';
-                setTruncatedName(shortened);
-            } else {
-                setTruncatedName(product.name);
-            }
-        };
-        truncateText();
-    }, [product.name, estimatedCharsPerTwoLines]); // وابستگی ها: نام محصول و تعداد تقریبی کاراکتر مجاز
-
-    // State برای مدیریت وضعیت hover کارت (تغییرات)
-    const [isHovering, setIsHovering] = useState(false);
-
-    // Event Handler ها برای hover
-    const handleMouseEnter = () => {
-        setIsHovering(true);
-    };
-
-    const handleMouseLeave = () => {
-        setIsHovering(false);
-    };
-
-    return (
-        <>
-        {/* کارت محصول برای حالت دسکتاپ/بزرگتر */}
-        <div
-            className={`product-card desktop-only ${isHovering ? 'active' : ''}`}
-            style={{ width: '200px', }} // عرض ثابت برای دسکتاپ
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-        >
-             {product.discount && <span className="discount-badge" >{product.discount}</span>}
-            <img src={product.image} alt={product.name} className="product-image"
-                style={{ width: '100%',zIndex:'1' , }}/>
-            <h3 className="product-name" ref={nameRef}>
-                {truncatedName}
-            </h3>
-            <p className="product-price" style={{float:'right'}}>{product.price}</p>
-            <p className="product-price" style={{float:'left'}}><del>{product.saleprice}</del></p>
-        </div>
-
-        {/* کارت محصول برای حالت موبایل/کوچکتر */}
-        <div
-            className={`product-card mobile-only ${isHovering ? 'active' : ''}`}
-            style={{ width: '100px', }} // عرض ثابت برای موبایل (این عرض را می‌توانید در CSS کنترل کنید)
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-        >
-             {product.discount && <span className="discount-badge" >{product.discount}</span>}
-            <img src={product.image} alt={product.name} className="product-image"
-                style={{ width: '100%',zIndex:'1' , }}/>
-            <h3 className="product-name" ref={nameRef}>
-                {truncatedName}
-            </h3>
-            <p className="product-price" style={{float:'right'}}>{product.price}</p>
-            <p className="product-price" style={{float:'left'}}><del>{product.saleprice}</del></p>
-        </div>
-        </>
-    );
+      <div className="product-price-container">
+        <p className="product-price" style={{ float: "right" }}>
+          {product.price}
+        </p>
+        <p className="product-price" style={{ float: "left" }}>
+          <del>{product.saleprice}</del>
+        </p>
+      </div>
+    </div>
+  );
 };
+
+// PropTypes for ProductCard to satisfy ESLint prop validation rules
+ProductCard.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    name: PropTypes.string,
+    image: PropTypes.string,
+    price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    saleprice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    discount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  }),
+  isMobile: PropTypes.bool,
+};
+
+// Note: default props for function components are provided via
+// JavaScript default parameters above (product = {}, isMobile = false)
 
 export default ProductCarousel;

@@ -72,7 +72,7 @@ const WishList = () => {
       }}>See your favorites list here</p>
       <div className="product-list-container">
         <div className="product-list">
-          {products.map((product, index) => (
+          {products.map((product) => (
             <div key={product.id} className="product-card">
               <img src={product.image} alt={product.name} />
               <h3>{product.name}</h3>

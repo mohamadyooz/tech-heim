@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import "../assets/css/layout.css";
-import FooterAccordion from './Site/home/footerAccordion';
+import FooterAccordion from './Site/home/FooterAccordion';
 import CallAdmin from "../components/CallAdmin";
 import EmailForm from "../components/EmailForm";
 import AuthButton from "./Auth/AuthButton";
@@ -20,7 +20,7 @@ import americanExpressIcon from "../assets/img/icon/american express.svg";
 import visaIcon from "../assets/img/icon/visa.svg";
 import masterCardIcon from "../assets/img/icon/master card.svg";
 import backToUpButtonIcon from '../assets/img/icon/back to up bottun.svg';
-import MobileAccordionMenu from './Site/home/MobileAccordionMenu';
+import MobileAccordionMenu from '../components/mobileAccordion/MobileAccordionMenu';
 
 function Layout({ children }) {
   const [show, setShow] = useState(false);
@@ -230,10 +230,10 @@ function Layout({ children }) {
             <div className="container">
               <div className="row mb-4">
                 <div className="col-md-6 text-center text-md-start">
-                  <p>&copy; 2024 YourBrand. All rights reserved.</p>
+                  <p>&copy; 2025 </p>
                 </div>
                 <div className="col-md-6 text-center text-md-end">
-                  <p>Made with by <a href="#">YourBrand</a></p>
+                  <p>Made with by <a href="#">Mohammad Hosein yosefy</a></p>
                 </div>
               </div>
             </div>
@@ -244,3 +244,9 @@ function Layout({ children }) {
   );
 }
 export default Layout;
+
+// propTypes
+import PropTypes from 'prop-types';
+Layout.propTypes = {
+  children: PropTypes.node,
+};
