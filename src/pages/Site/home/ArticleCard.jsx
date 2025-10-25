@@ -1,5 +1,6 @@
 // ArticleCard.js
 import React, { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 // فرض می‌کنیم شما یک فایل استایل برای این کامپوننت دارید یا از ArticleStyles.css استفاده می‌کنید
 
 const ArticleCard = ({ article, isFeatured, onFeatureToggle, displayIndex }) => {
@@ -131,3 +132,17 @@ const ArticleCard = ({ article, isFeatured, onFeatureToggle, displayIndex }) => 
 };
 
 export default ArticleCard;
+
+ArticleCard.propTypes = {
+    article: PropTypes.shape({
+        id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        title: PropTypes.string,
+        excerpt: PropTypes.string,
+        date: PropTypes.string,
+        readTime: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        imageUrl: PropTypes.string,
+    }),
+    isFeatured: PropTypes.bool,
+    onFeatureToggle: PropTypes.func,
+    displayIndex: PropTypes.number,
+};

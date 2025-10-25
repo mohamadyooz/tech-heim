@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
 function CategoryCard({ title, imageUrl }) {
   return (
@@ -39,3 +40,8 @@ function CategoryCard({ title, imageUrl }) {
 }
 
 export default CategoryCard;
+
+CategoryCard.propTypes = {
+  title: PropTypes.string,
+  imageUrl: PropTypes.string,
+};
